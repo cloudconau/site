@@ -376,6 +376,35 @@ body,
   white-space: nowrap;
 }
 
+/* Section links in the archive strip (2025/2026 pages). */
+.cc-secondary > a {
+  flex-shrink: 0;
+  font-family: var(--cc-font-head);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--cc-text-muted);
+  text-decoration: none;
+  padding: 3.2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color 0.2s, background 0.2s;
+}
+
+.cc-secondary > a:hover {
+  color: var(--cc-blue-light);
+  background: rgba(0, 153, 204, 0.12);
+}
+
+/* Divider between the section links and "Back to 2027". */
+.cc-secondary > .cc-sep {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--cc-border);
+  font-weight: 400;
+}
+
 @media screen and (max-width: 1024px) {
   .cc-links { display: none; }
   .cc-burger { display: flex; }
@@ -487,4 +516,20 @@ body,
 .cc-links > a[href$="#cfp"],
 .md-nav__link[href$="#cfp"] {
   text-decoration: line-through;
+}
+
+/* --- Sponsor logo tiles (archive sponsor pages) -------------------------
+   The speaker grid above turns every card image into a 140px circle; sponsor
+   logos are dark artwork on transparent backgrounds, so give them a white
+   tile at a sane size instead.                                             */
+.md-typeset .grid.cards.cc-sponsor-grid > ul > li img {
+  width: auto;
+  height: 56px;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0 auto 0.75rem;
+  padding: 8px 16px;
+  background: #fff;
+  border: 0;
+  border-radius: 8px;
 }

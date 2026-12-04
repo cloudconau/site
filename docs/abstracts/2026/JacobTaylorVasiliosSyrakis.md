@@ -40,4 +40,4 @@ You may remember Vasilios from his viral layoff video where he reflected on the 
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

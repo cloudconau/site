@@ -34,4 +34,4 @@ Engineering at Kick. Building resilient platforms and teams at scale.
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

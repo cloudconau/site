@@ -48,4 +48,4 @@ His current focus is bot and traffic management, including browser and network f
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

@@ -32,4 +32,4 @@ Andrew is a Senior Staff Platform Engineer at Mitti in Sydney, where he owns Git
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

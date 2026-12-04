@@ -44,4 +44,4 @@ Bring your own laptop.
 
 ---
 
-[&larr; All workshops](../../index.html#workshops)
+[&larr; All workshops](../../2026/speakers.md#workshops)

@@ -36,4 +36,4 @@ His deep technical expertise is built on a foundation of over 7 years at IBM, wh
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

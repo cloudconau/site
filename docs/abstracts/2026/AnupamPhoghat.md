@@ -34,4 +34,4 @@ I am passionate about sharing my knowledge with others by actively participating
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

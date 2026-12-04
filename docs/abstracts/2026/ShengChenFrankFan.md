@@ -48,4 +48,4 @@ Frank Fan, an AWS Principal Container Solution Architect in Australia, has 20+ y
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

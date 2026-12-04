@@ -6,11 +6,11 @@ hide:
 ---
 
 !!! note "Archived: CloudCon Sydney 2025"
-    This page is from CloudCon Sydney 2025 and is kept for reference only. For CloudCon Sydney 2026 (9-10 November, ICC Sydney), see the [homepage](/).
+    This page is from CloudCon Sydney 2025 and is kept for reference only. CloudCon Sydney 2027 is being planned now, with dates to be announced on the [homepage](/) — the [2026 archive](/2026/) is there too.
 
 # Register and Attend CloudCon 2025
 
-[Register for CloudCon 2026](https://regonsite.eventsair.com/cloudcon-2026/registration/Site/Register){ .md-button .green target=_blank }
+Registration for both 2025 and 2026 has closed. CloudCon Sydney 2027 tickets will go on sale once the dates are announced — email [team@cloudcon.au](mailto:team@cloudcon.au?subject=CloudCon%20Sydney%202027%20updates) to be kept in the loop.
 
 Or scan the QR code below to register:
 

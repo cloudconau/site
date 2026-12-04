@@ -42,4 +42,4 @@ Inrun is the result: a runtime built on the idea that Kubernetes reconciliation 
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

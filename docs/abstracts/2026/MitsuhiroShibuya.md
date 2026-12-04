@@ -32,4 +32,4 @@ Mitsuhiro Shibuya is a Tokyo-based Site Reliability Engineer with nearly a decad
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

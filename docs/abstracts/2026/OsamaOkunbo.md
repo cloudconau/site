@@ -38,4 +38,4 @@ Osama Okunbo is a Security and Software Engineer who consults with startups and 
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

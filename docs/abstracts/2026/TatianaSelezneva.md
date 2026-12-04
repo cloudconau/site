@@ -34,4 +34,4 @@ Tatiana is a part of the Platform Engineering team at REA Group, where she focus
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

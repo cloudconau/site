@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CloudCon Sydney 2026: Australia's Premier Cloud-Native Conference</title>
-  <meta name="description" content="CloudCon Sydney 2026: Two days of cloud-native excellence covering Kubernetes, AI &amp; ML, Platform Engineering, and Security. 9-10 November 2026, ICC Sydney, Darling Harbour." />
+  <title>CloudCon Sydney 2027: Australia's Premier Cloud-Native Conference</title>
+  <meta name="description" content="CloudCon Sydney 2027 is being planned now: dates, venue and the call for papers will be announced here. Explore the archive of CloudCon Sydney 2026 and 2025 in the meantime." />
 
   <!-- Favicon: the cloud mark from the logo. The full logo's wordmark is
        unreadable at tab size, so the icon uses the mark alone. -->
@@ -14,14 +14,14 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="CloudCon Sydney 2026" />
-  <meta property="og:description" content="Australia's premier cloud-native conference covering Kubernetes, AI &amp; ML, Platform Engineering and Security. 9-10 Nov 2026 · ICC Sydney" />
+  <meta property="og:title" content="CloudCon Sydney 2027" />
+  <meta property="og:description" content="Australia's premier cloud-native conference. CloudCon Sydney 2027 is being planned now: dates, venue and CFP to be announced. The 2026 archive is open." />
   <meta property="og:image" content="images/cloudcon2026banner.jpeg" />
-  <meta property="og:url" content="https://cloudconsydney.io" />
+  <meta property="og:url" content="https://cloudcon.au" />
   <meta property="og:site_name" content="CloudCon Sydney" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CloudCon Sydney 2026" />
-  <meta name="twitter:description" content="Australia's premier cloud-native conference. 9–10 Nov 2026 · ICC Sydney" />
+  <meta name="twitter:title" content="CloudCon Sydney 2027" />
+  <meta name="twitter:description" content="CloudCon Sydney 2027 is being planned now. Dates, venue and CFP to be announced. 2026 archive open." />
   <meta name="twitter:image" content="images/cloudcon2026banner.jpeg" />
 
   <!-- Google Fonts -->
@@ -59,6 +59,8 @@
 
     /* ─── Layout ────────────────────────────────────────────────────────── */
     .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+    /* Anchor jumps land clear of the fixed nav bar */
+    section[id] { scroll-margin-top: 84px; }
     .section { padding: 96px 1.5rem; background: var(--bg); }
     .section-alt { background: var(--bg-2); }
 
@@ -152,8 +154,8 @@
       white-space: nowrap;
     }
     .btn-notify:hover { background: rgba(0,153,204,0.1); transform: translateY(-2px); color: var(--blue-light); }
-    /* CFP is closed for 2026: menu links stay but are struck out, buttons are disabled */
-    a[href="#cfp"] { text-decoration: line-through; }
+    /* CFP is closed for 2026: the one menu entry that points at it stays struck out */
+    .nav-link[href="#cfp"] { text-decoration: line-through; }
     .cfp-closed, .cfp-closed:hover { opacity: 0.55; cursor: not-allowed; transform: none; }
     .cfp-closed s { text-decoration-thickness: 2px; }
 
@@ -177,29 +179,34 @@
     }
     .nav-link:hover, .nav-link.active { color: #fff; }
 
-    /* ─── Countdown ─────────────────────────────────────────────────────── */
-    .cd-box {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      min-width: 72px;
-      text-align: center;
+    /* ─── Stay tuned / prior years ──────────────────────────────────────── */
+    .stay-tuned {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem 1.9rem;
+      max-width: 640px;
+      text-align: left;
     }
-    .cd-num {
-      font-family: var(--font-head);
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
-      font-weight: 800;
-      color: #fff;
-      line-height: 1;
+    .archive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .archive-card { padding: 2rem 1.75rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .archive-year { font-family: var(--font-head); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; color: var(--blue-light); }
+    .archive-name { font-family: var(--font-head); font-size: 1.3rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .archive-meta { font-size: 0.82rem; color: var(--text-dim); }
+    .archive-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin: 0; }
+    .archive-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-top: 0.5rem; }
+    .archive-links a { font-size: 0.85rem; color: var(--text-muted); border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .archive-links a:hover { color: var(--blue-light); border-color: var(--blue-light); }
+    .archive-more { margin-top: auto; padding-top: 1.4rem; font-family: var(--font-head); font-weight: 700; font-size: 0.85rem; color: var(--blue-light); }
+    a.archive-more:hover { color: #fff; }
+    .archive-jumps { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; }
+    .archive-jump {
+      font-family: var(--font-head); font-size: 0.8rem; font-weight: 600;
+      color: var(--text-muted); background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 0.35rem 0.9rem; transition: color 0.2s, border-color 0.2s;
     }
-    .cd-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      margin-top: 0.3rem;
-    }
+    .archive-jump:hover { color: var(--blue-light); border-color: var(--blue); }
 
     /* ─── Speaker Cards ─────────────────────────────────────────────────── */
     .speaker-card {
@@ -511,7 +518,6 @@
 
     /* ─── Responsive ────────────────────────────────────────────────────── */
     @media (max-width: 1024px) {
-      #secondary-nav { display: none !important; }
     }
     @media (max-width: 768px) {
       #nav-desktop { display: none !important; }
@@ -523,11 +529,6 @@
       .timetable-row > div:last-child { display: none !important; }
       .section-title { font-size: clamp(1.75rem, 5vw, 2.25rem); }
     }
-    @media (max-width: 480px) {
-      .cd-box { min-width: 58px; padding: 0.75rem; }
-      .cd-num { font-size: 1.5rem; }
-    }
-
     /* ─── Animations ────────────────────────────────────────────────────── */
     @keyframes slideDown {
       from { opacity: 0; transform: translateY(-10px); }
@@ -556,15 +557,9 @@
 
       <!-- Desktop Nav Links -->
       <div id="nav-desktop" style="display:flex; align-items:center; gap:0.25rem;">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#speakers" class="nav-link">Speakers</a>
-        <a href="#sessions" class="nav-link">Sessions</a>
-        <a href="#schedule" class="nav-link">Schedule</a>
-        <a href="#sponsors" class="nav-link">Sponsors</a>
-        <a href="#venue" class="nav-link">Venue</a>
-        <a href="#cfp" class="nav-link">CFP</a>
-        <a href="#faq" class="nav-link">FAQ</a>
-        <a href="javascript:void(0)" onclick="openRegister()" class="btn-primary" style="margin-left:1rem; font-size:0.85rem; padding:0.5rem 1.1rem;">Register Now →</a>
+        <a href="#hero" class="nav-link">2027</a>
+        <a href="#prior-events" class="nav-link">Prior years</a>
+        <a href="mailto:team@cloudcon.au?subject=CloudCon%20Sydney%202027%20updates" class="btn-primary" style="margin-left:1rem; font-size:0.85rem; padding:0.5rem 1.1rem;">Get 2027 updates &rarr;</a>
       </div>
 
       <!-- Hamburger (mobile only, hidden by default) -->
@@ -579,41 +574,19 @@
     </div>
   </nav>
 
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       SECONDARY NAV BAR
-  ═══════════════════════════════════════════════════════════════════════════ -->
-  <div id="secondary-nav" style="position:fixed; top:77px; left:0; right:0; z-index:49; background: rgba(4,9,15,0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); height:40px; display:flex; align-items:center; justify-content:center; gap:0.75rem;">
-    <span style="display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--font-head); font-size:0.75rem; font-weight:600; color:var(--text-muted); background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:999px; padding:0.2rem 0.85rem;">
-      📅 9–10 Nov 2026
-    </span>
-    <span style="display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--font-head); font-size:0.75rem; font-weight:600; color:var(--text-muted); background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:999px; padding:0.2rem 0.85rem;">
-      📍 ICC Sydney
-    </span>
-    <span style="display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--font-head); font-size:0.75rem; font-weight:600; color:var(--text-muted); background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:999px; padding:0.2rem 0.85rem;">
-      🎤 21 Speakers
-    </span>
-    <span style="display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--font-head); font-size:0.75rem; font-weight:600; color:var(--text-muted); background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:999px; padding:0.2rem 0.85rem;">
-      🗂 Single Track
-    </span>
-  </div>
+
+  <div style="height: 76px; background: var(--bg);"></div>
 
   <!-- ═══════════════════════════════════════════════════════════════════════
-       BANNER IMAGE
-  ═══════════════════════════════════════════════════════════════════════════ -->
-  <div style="padding-top: 108px; background: var(--bg);">
-    <img src="images/cloudcon2026banner.jpeg" alt="CloudCon Sydney 2026 — 9 &amp; 10 November" style="width:100%; display:block; max-height:420px; object-fit:cover; object-position:center;" />
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       STICKY REGISTER CTA BAR (bottom)
+       STICKY UPDATES BAR (bottom)
   ═══════════════════════════════════════════════════════════════════════════ -->
   <div id="sticky-cta" style="position:fixed; bottom:0; left:0; right:0; z-index:40; display:none; background: rgba(4,9,15,0.97); border-top:1px solid var(--border); padding:0.75rem 1.5rem;">
     <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
       <p style="margin:0; font-family:var(--font-head); font-size:0.875rem; color:var(--text-muted);">
-        CloudCon Sydney  &nbsp;·&nbsp; 9–10 Nov 2026  &nbsp;·&nbsp; ICC Sydney
+        CloudCon Sydney 2027 &nbsp;·&nbsp; dates to be announced
       </p>
       <div style="display:flex; gap:0.75rem; align-items:center;">
-        <a href="javascript:void(0)" onclick="openRegister()" class="btn-primary" style="font-size:0.8rem; padding:0.5rem 1rem;">Register Now →</a>
+        <a href="mailto:team@cloudcon.au?subject=CloudCon%20Sydney%202027%20updates" class="btn-primary" style="font-size:0.8rem; padding:0.5rem 1rem;">Get 2027 updates &rarr;</a>
       </div>
     </div>
   </div>
@@ -637,19 +610,12 @@
     </div>
     <!-- Nav links -->
     <nav style="display:flex; flex-direction:column; gap:0.25rem; flex:1;">
-      <a href="#hero" class="nav-link" style="font-size:1.15rem; font-weight:600; color:#fff; padding:0.75rem 0.5rem; border-bottom:1px solid var(--border);" onclick="closeMobileMenu()">Home</a>
-      <a href="#about" class="nav-link" style="font-size:1.15rem; font-weight:600; padding:0.75rem 0.5rem; border-bottom:1px solid var(--border);" onclick="closeMobileMenu()">About</a>
-      <a href="#speakers" class="nav-link" style="font-size:1.15rem; font-weight:600; padding:0.75rem 0.5rem; border-bottom:1px solid var(--border);" onclick="closeMobileMenu()">Speakers</a>
-      <a href="#sessions" class="nav-link" style="font-size:1.15rem; font-weight:600; padding:0.75rem 0.5rem; border-bottom:1px solid var(--border);" onclick="closeMobileMenu()">Sessions</a>
-      <a href="#schedule" class="nav-link" style="font-size:1.15rem; font-weight:600; padding:0.75rem 0.5rem; border-bottom:1px solid var(--border);" onclick="closeMobileMenu()">Schedule</a>
-      <a href="#sponsors" class="nav-link" style="font-size:1.15rem; font-weight:600; padding:0.75rem 0.5rem; border-bottom:1px solid var(--border);" onclick="closeMobileMenu()">Sponsors</a>
-      <a href="#venue" class="nav-link" style="font-size:1.15rem; font-weight:600; padding:0.75rem 0.5rem; border-bottom:1px solid var(--border);" onclick="closeMobileMenu()">Venue</a>
-      <a href="#cfp" class="nav-link" style="font-size:1.15rem; font-weight:600; padding:0.75rem 0.5rem; border-bottom:1px solid var(--border);" onclick="closeMobileMenu()">CFP</a>
-      <a href="#faq" class="nav-link" style="font-size:1.15rem; font-weight:600; padding:0.75rem 0.5rem;" onclick="closeMobileMenu()">FAQ</a>
+      <a href="#hero" class="nav-link" style="font-size:1.15rem; font-weight:600; color:#fff; padding:0.75rem 0.5rem; border-bottom:1px solid var(--border);" onclick="closeMobileMenu()">2027</a>
+      <a href="#prior-events" class="nav-link" style="font-size:1.15rem; font-weight:600; padding:0.75rem 0.5rem;" onclick="closeMobileMenu()">Prior years</a>
     </nav>
     <!-- CTA -->
     <div style="margin-top:2rem; display:flex; flex-direction:column; gap:0.75rem;">
-      <a href="javascript:void(0)" onclick="closeMobileMenu(); openRegister();" class="btn-primary" style="width:100%; justify-content:center; padding:0.9rem 2rem; font-size:1rem;">Register Now →</a>
+      <a href="mailto:team@cloudcon.au?subject=CloudCon%20Sydney%202027%20updates" onclick="closeMobileMenu()" class="btn-primary" style="width:100%; justify-content:center; padding:0.9rem 2rem; font-size:1rem;">Get 2027 updates &rarr;</a>
     </div>
   </div>
 
@@ -659,63 +625,45 @@
   <section id="hero">
     <div style="max-width:900px; margin:0 auto; padding:0 1.5rem; display:flex; flex-direction:column; align-items:center; gap:1.5rem;">
 
-      <!-- Badge -->
-      <div class="section-tag" style="margin-bottom:0;">
-        ☁ KCD Sydney &nbsp;·&nbsp; CNCF Community Event
-      </div>
-
       <!-- H1 -->
       <h1 style="font-size:clamp(3.25rem,7vw,6.5rem); font-weight:800; letter-spacing:-0.02em; color:#fff; line-height:1.05; text-align:center;">
-        CloudCon Sydney 2026
+        CloudCon Sydney 2027
       </h1>
 
       <!-- Tagline -->
       <p style="font-size:clamp(1rem,2.2vw,1.25rem); color:var(--text-muted); max-width:680px; line-height:1.7; text-align:center; margin:0;">
-        Australia's premier cloud-native conference covering Kubernetes, AI &amp; ML, Platform Engineering and Security
+        We're busy planning CloudCon 2027!
       </p>
 
       <!-- Date / Location row -->
       <p style="display:flex; flex-wrap:wrap; justify-content:center; gap:1.25rem; margin:0; font-family:var(--font-head); font-size:0.95rem; color:var(--text-muted);">
-        <span>📅 9–10 November 2026</span>
+        <span>📅 Dates to be announced</span>
         <span style="color:var(--border);">|</span>
-        <span>📍 ICC Sydney, Darling Harbour</span>
+        <span>📍 Sydney</span>
       </p>
 
-      <!-- Countdown timer -->
-      <div id="countdown" style="display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:center; margin:0.5rem 0;">
-        <div class="cd-box">
-          <div class="cd-num" id="cd-days">--</div>
-          <div class="cd-label">Days</div>
-        </div>
-        <div class="cd-box">
-          <div class="cd-num" id="cd-hours">--</div>
-          <div class="cd-label">Hours</div>
-        </div>
-        <div class="cd-box">
-          <div class="cd-num" id="cd-mins">--</div>
-          <div class="cd-label">Mins</div>
-        </div>
-        <div class="cd-box">
-          <div class="cd-num" id="cd-secs">--</div>
-          <div class="cd-label">Secs</div>
-        </div>
+      <!-- Stay tuned -->
+      <div id="stay-tuned" class="stay-tuned">
+        <div class="section-tag" style="margin-bottom:0.9rem;">Stay tuned</div>
+        <p style="font-family:var(--font-head); font-size:1.1rem; font-weight:700; color:var(--text); margin:0 0 0.5rem;">Be first to hear about 2027.</p>
+        <p style="font-size:0.925rem; color:var(--text-muted); line-height:1.75; margin:0;">
+          Want to speak, sponsor or just hear the dates first? Drop us a line and we'll keep you posted.
+        </p>
       </div>
-      <p id="countdown-message" style="display:none; color:var(--blue-light); font-family:var(--font-head); font-weight:600; font-size:1rem; margin:0;">
-        CloudCon Sydney 2026 has concluded. Thank you to all our speakers, sponsors, and attendees!
-      </p>
 
       <!-- CTA Buttons -->
       <div style="display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; margin-top:0.5rem;">
-        <a href="javascript:void(0)" onclick="openRegister()" class="btn-primary" style="font-size:1rem; padding:0.9rem 2.25rem;">
-          Register Now →
+        <a href="mailto:team@cloudcon.au?subject=CloudCon%20Sydney%202027%20updates" class="btn-primary" style="font-size:1rem; padding:0.9rem 2.25rem;">
+          Get 2027 updates →
+        </a>
+        <a href="https://www.linkedin.com/company/cloudnativesydney" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size:1rem; padding:0.9rem 2.25rem;">
+          Follow on LinkedIn
         </a>
       </div>
 
-      <!-- Scan to register -->
-      <div style="display:flex; align-items:center; gap:0.85rem; margin-top:0.5rem;">
-        <img src="images/registration_qr.png" alt="QR code to register for CloudCon 2026" style="width:84px; height:84px; border-radius:8px; border:1px solid var(--border); background:#fff; padding:4px;" />
-        <span style="color:var(--text-muted); font-size:0.85rem; max-width:150px; line-height:1.4;">Scan to register on your phone</span>
-      </div>
+      <p style="margin:0; font-size:0.875rem; color:var(--text-dim);">
+        Looking for last year? <a href="#prior-events" style="color:var(--blue-light);">See prior years ↓</a>
+      </p>
 
     </div>
   </section>
@@ -724,1354 +672,60 @@
        ANNOUNCEMENTS STRIP
   ═══════════════════════════════════════════════════════════════════════════ -->
   <div id="announcements">
-    <p>🎉&nbsp;&nbsp;Registration is open. Secure your spot at CloudCon Sydney 2026 · 9-10 November · ICC Sydney</p>
+    <p>🎉&nbsp;&nbsp;CloudCon Sydney 2026 is a wrap — thank you to every speaker, sponsor and attendee. 2027 details are on the way.</p>
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════════════
-       STATS BANNER
+       PRIOR YEARS
   ═══════════════════════════════════════════════════════════════════════════ -->
-  <div id="stats" style="background:#04090f; padding:64px 1.5rem;">
-    <div class="container">
-      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:2rem;" class="stats-grid">
-        <!-- Speakers -->
-        <div style="text-align:center; padding:1.5rem 1rem;">
-          <div class="stat-num" data-target="21" data-suffix="">21</div>
-          <div style="font-family:var(--font-head); font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); margin-top:0.5rem;">Speakers</div>
-        </div>
-        <!-- Talks -->
-        <div style="text-align:center; padding:1.5rem 1rem;">
-          <div class="stat-num" data-target="17" data-suffix="">17</div>
-          <div style="font-family:var(--font-head); font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); margin-top:0.5rem;">Talks</div>
-        </div>
-        <!-- Hands on workshops -->
-        <div style="text-align:center; padding:1.5rem 1rem;">
-          <div class="stat-num" data-target="3" data-suffix="">3</div>
-          <div style="font-family:var(--font-head); font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); margin-top:0.5rem;">Hands on Workshops</div>
-        </div>
-        <!-- Days -->
-        <div style="text-align:center; padding:1.5rem 1rem;">
-          <div class="stat-num" data-target="2" data-suffix="">2</div>
-          <div style="font-family:var(--font-head); font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); margin-top:0.5rem;">Days</div>
-        </div>
-        <!-- Track -->
-        <div style="text-align:center; padding:1.5rem 1rem;">
-          <div class="stat-num" data-target="1" data-suffix="">1</div>
-          <div style="font-family:var(--font-head); font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); margin-top:0.5rem;">Track</div>
-        </div>
-        
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════════════════
-       WHY ATTEND SECTION
-  ═══════════════════════════════════════════════════════════════════════════ -->
-  <section id="why-attend" class="section reveal">
+  <section id="prior-events" class="section reveal">
     <div class="container">
 
-      <!-- Header -->
-      <div style="text-align:center; margin-bottom:3.5rem;">
-        <div class="section-tag">WHY ATTEND</div>
-        <h2 class="section-title">Why CloudCon Sydney?</h2>
+      <div style="text-align:center; margin-bottom:3rem;">
+        <div class="section-tag">PRIOR YEARS</div>
+        <h2 class="section-title">See prior years</h2>
         <div class="accent-line" style="margin:0.75rem auto 0;"></div>
         <p class="section-lead" style="margin:1.5rem auto 0;">
-          Two days of practitioner-led sessions, hands-on workshops, and community networking at one of Australia's finest venues.
+          Two CloudCon Sydney events are archived here. Talks, speakers and schedules are kept exactly as they ran.
         </p>
       </div>
 
-      <!-- 4 Value-Prop Cards: 2×2 on desktop, 1-col on mobile -->
-      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem;">
+      <div class="archive-grid">
 
-        <!-- Card 1: Real-World Talks -->
-        <div class="card card-hover" style="padding:2rem 1.75rem;">
-          <div style="font-size:2.5rem; margin-bottom:1.1rem;">🎤</div>
-          <h3 style="font-family:var(--font-head); font-size:1.15rem; font-weight:700; color:var(--text); margin-bottom:0.65rem;">Real-World Talks</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.75; margin:0;">
-            Practitioners sharing what works in production, not vendor pitches. 21 speakers on a single track, so you never have to choose.
-          </p>
+        <!-- 2026 -->
+        <div class="card card-hover archive-card">
+          <div class="archive-year">2026</div>
+          <h3 class="archive-name">CloudCon Sydney 2026</h3>
+          <p class="archive-meta">9–10 November 2026 &nbsp;·&nbsp; ICC Sydney</p>
+          <p class="archive-desc">21 speakers, 17 talks and three hands-on workshops, all on a single track, with welcome drinks at Planar on the Monday evening.</p>
+          <div class="archive-links">
+            <a href="2026/">Overview</a>
+            <a href="2026/agenda/">Agenda</a>
+            <a href="2026/speakers/">Speakers</a>
+            <a href="2026/sponsors/">Sponsors</a>
+            <a href="2026/info/">Info</a>
+          </div>
+          <a class="archive-more" href="2026/">Browse the 2026 archive →</a>
         </div>
 
-        <!-- Card 2: Hands-On Workshops -->
-        <div class="card card-hover" style="padding:2rem 1.75rem;">
-          <div style="font-size:2.5rem; margin-bottom:1.1rem;">🔧</div>
-          <h3 style="font-family:var(--font-head); font-size:1.15rem; font-weight:700; color:var(--text); margin-bottom:0.65rem;">Hands-On Workshops</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.75; margin:0;">
-            
-            Day 1 gives you hands-on learning in key areas, with two parallel deep-dive workshops in the morning and a third in the afternoon.
-          </p>
-        </div>
-
-        <!-- Card 3: Community Network -->
-        <div class="card card-hover" style="padding:2rem 1.75rem;">
-          <div style="font-size:2.5rem; margin-bottom:1.1rem;">🤝</div>
-          <h3 style="font-family:var(--font-head); font-size:1.15rem; font-weight:700; color:var(--text); margin-bottom:0.65rem;">Community Network</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.75; margin:0;">
-            Connect with 200+ engineers, architects, and leaders from across Australia and the Asia-Pacific region.
-          </p>
-        </div>
-
-        <!-- Card 4: Expert Speakers -->
-        <div class="card card-hover" style="padding:2rem 1.75rem;">
-          <div style="font-size:2.5rem; margin-bottom:1.1rem;">🏆</div>
-          <h3 style="font-family:var(--font-head); font-size:1.15rem; font-weight:700; color:var(--text); margin-bottom:0.65rem;">Expert Speakers</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.75; margin:0;">
-            Hear from engineers at AWS, Microsoft, Google, SEEK, Mitti, CyberCX, and more.
-          </p>
+        <!-- 2025 -->
+        <div class="card card-hover archive-card">
+          <div class="archive-year">2025</div>
+          <h3 class="archive-name">CloudCon Sydney 2025</h3>
+          <p class="archive-meta">9–10 September 2025 &nbsp;·&nbsp; ICC Sydney</p>
+          <p class="archive-desc">The first two-day CloudCon Sydney: a day of workshops followed by a single track of practitioner talks from across the cloud-native community.</p>
+          <div class="archive-links">
+            <a href="2025/">Overview</a>
+            <a href="2025/agenda/">Agenda</a>
+            <a href="2025/speakers/">Speakers</a>
+            <a href="2025/sponsors/">Sponsors</a>
+          </div>
+          <a class="archive-more" href="2025/">Browse the 2025 archive →</a>
         </div>
 
       </div>
     </div>
   </section>
-
-  <!-- mobile menu helper referenced by inline onclick attributes -->
-  <script>
-    function closeMobileMenu() {
-      var m = document.getElementById('mobile-menu');
-      if (m) { m.classList.remove('open'); m.style.display = 'none'; }
-      var io = document.getElementById('icon-open');
-      var ic = document.getElementById('icon-close');
-      if (io) io.style.display = 'block';
-      if (ic) ic.style.display = 'none';
-    }
-
-  </script>
-
-<!-- PART1_END -->
-<!-- SECTION 1: About -->
-<section id="about" class="section section-alt reveal" style="padding-top: 112px;">
-  <div class="container">
-    <div class="section-tag">ABOUT</div>
-    <h2 class="section-title">About CloudCon Sydney</h2>
-    <div class="accent-line"></div>
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.5rem;">
-      <div>
-        <p style="color: var(--text-muted); line-height: 1.85; margin-bottom: 1.25rem;">
-          CloudCon Sydney 2026 is organised by KCD Sydney Incorporated, the local chapter of the global Kubernetes Community Days program backed by the CNCF. It brings together over 200 cloud-native practitioners from across Australia and Asia-Pacific for two days of real-world talks, hands-on workshops, and community networking at ICC Sydney.
-        </p>
-        <p style="color: var(--text-muted); line-height: 1.85;">
-          Our program is community-driven and practitioner-focused. Expect frank conversations about what's working and what isn't in production cloud-native environments today.
-        </p>
-      </div>
-      <div>
-        <h3 style="font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; margin-bottom: 1.25rem; color: var(--text);">Who attends?</h3>
-        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
-          <li style="color: var(--text-muted); line-height: 1.7;">→ Software, Platform, DevOps &amp; SRE Engineers</li>
-          <li style="color: var(--text-muted); line-height: 1.7;">→ Cloud &amp; Solutions Architects</li>
-          <li style="color: var(--text-muted); line-height: 1.7;">→ Technical Leaders &amp; Engineering Managers</li>
-          <li style="color: var(--text-muted); line-height: 1.7;">→ Security Professionals &amp; Cloud Security Specialists</li>
-          <li style="color: var(--text-muted); line-height: 1.7;">→ AI/ML Engineers &amp; Data Scientists</li>
-          <li style="color: var(--text-muted); line-height: 1.7;">→ Founders, CTOs &amp; Strategic Decision-Makers</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <style>
-    @media (max-width: 767px) {
-      #about .container > div[style*="grid-template-columns: 1fr 1fr"] {
-        grid-template-columns: 1fr !important;
-      }
-    }
-  </style>
-</section>
-
-<!-- SECTION 2: Who Attends -->
-<section id="who-attends" class="section reveal">
-  <div class="container">
-    <div class="section-tag">AUDIENCE</div>
-    <h2 class="section-title">Built for Cloud-Native Practitioners</h2>
-    <div class="accent-line"></div>
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem;">
-      <div class="card card-hover" style="padding: 1.75rem;">
-        <div style="font-size: 2.25rem; margin-bottom: 1rem;">⚙️</div>
-        <div style="font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text);">Engineers &amp; SREs</div>
-        <p style="color: var(--text-muted); font-size: 0.875rem; line-height: 1.7; margin: 0;">Software engineers, platform engineers, SREs, and DevOps practitioners building and operating cloud-native infrastructure. Come for the deep technical sessions and hands-on workshops.</p>
-      </div>
-      <div class="card card-hover" style="padding: 1.75rem;">
-        <div style="font-size: 2.25rem; margin-bottom: 1rem;">🏛️</div>
-        <div style="font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text);">Architects &amp; Leads</div>
-        <p style="color: var(--text-muted); font-size: 0.875rem; line-height: 1.7; margin: 0;">Cloud architects, solutions engineers, and technical leads designing scalable cloud-native platforms. Gain architectural patterns and best practices from practitioners across the industry.</p>
-      </div>
-      <div class="card card-hover" style="padding: 1.75rem;">
-        <div style="font-size: 2.25rem; margin-bottom: 1rem;">🔐</div>
-        <div style="font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text);">Security &amp; AI/ML Pros</div>
-        <p style="color: var(--text-muted); font-size: 0.875rem; line-height: 1.7; margin: 0;">Security engineers, AI/ML practitioners, and data scientists applying cloud-native technologies. Explore security patterns, LLM deployment on Kubernetes, and MLOps best practices.</p>
-      </div>
-    </div>
-  </div>
-  <style>
-    @media (max-width: 767px) {
-      #who-attends .container > div[style*="grid-template-columns: repeat(3, 1fr)"] {
-        grid-template-columns: 1fr !important;
-      }
-    }
-  </style>
-</section>
-
-<!-- SECTION 3: Workshops -->
-<section id="workshops" class="section section-alt reveal">
-  <div class="container">
-    <div class="section-tag">HANDS-ON</div>
-    <h2 class="section-title">Pre-Conference Workshops</h2>
-    <p class="section-lead">Day 1: Monday 9 November 2026 at ICC Sydney. Three hands-on workshops across two rooms: two in the morning, one in the afternoon. Bring your own laptop.</p>
-
-    <div class="workshop-slot">
-      <div class="workshop-slot-label">Morning &middot; 9:30 am &ndash; 12:00 pm &middot; Two parallel workshops</div>
-      <div class="workshop-grid workshop-grid--two">
-
-        <a class="workshop-card" href="abstracts/2026/AWSWorkshopGenAI/">
-          <div class="workshop-tag">AWS &middot; Cockle Bay Room 1</div>
-          <h3 class="workshop-title">Hosting and Scaling GenAI Workloads on Amazon EKS</h3>
-          <div class="workshop-speakers">Frank Fan, Sheng Chen, Navya Srivastava &amp; Parikshit Patel, AWS</div>
-          <p class="workshop-desc">Deploy, serve, and scale GenAI models on Amazon EKS with NVIDIA GPUs: GPU cluster setup, model serving with vLLM, observability, and scaling with Ray Serve or KV cache offloading.</p>
-          <span class="workshop-more">Workshop details &rarr;</span>
-        </a>
-
-        <a class="workshop-card" href="abstracts/2026/CommvaultWorkshop/">
-          <div class="workshop-tag">Commvault &middot; Cockle Bay Room 2</div>
-          <h3 class="workshop-title">Race to Recover: Mission Earth</h3>
-          <div class="workshop-speakers">Tirslen Pather &amp; Steve Ng, Commvault</div>
-          <p class="workshop-desc">A team-based, Capture the Flag-style workshop: an AI-driven adversary has compromised Mission Earth's cloud application. Investigate, contain, and use Clumio to recover the data without undoing valid changes.</p>
-          <span class="workshop-more">Workshop details &rarr;</span>
-        </a>
-
-      </div>
-    </div>
-
-    <div class="workshop-slot">
-      <div class="workshop-slot-label">Afternoon &middot; 1:30 pm &ndash; 4:00 pm</div>
-
-      <a class="workshop-card" href="abstracts/2026/ChainguardWorkshop/">
-        <div class="workshop-tag">Chainguard &middot; Cockle Bay Room</div>
-        <h3 class="workshop-title">Break It, Fix It: Hands-On Container and Library Supply Chain Security</h3>
-        <div class="workshop-speakers">Facilitated by Andrew Dean, Solutions Architect, Chainguard</div>
-        <p class="workshop-desc">Scan a Kubernetes stack, count the CVEs, then fix them: move third-party and custom images to hardened bases, migrate to a malware-free library endpoint, exploit and remediate a vulnerable library, and enforce image signing. Each attendee gets a dedicated VM/K8s cluster.</p>
-        <span class="workshop-more">Workshop details &rarr;</span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- SECTION 4: Focus Areas -->
-<section id="tracks" class="section reveal">
-  <div class="container">
-    <div class="section-tag">PROGRAM</div>
-    <h2 class="section-title">Conference Focus Areas</h2>
-    <div class="accent-line"></div>
-    <p class="section-lead">Five areas covering the full spectrum of cloud-native technology.</p>
-    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; margin-top: 2.5rem;">
-      <div class="track-card">
-        <div class="track-icon">⎈</div>
-        <div class="track-name">Kubernetes</div>
-        <div class="track-desc">Cluster operations, release cycles, GitOps, scaling patterns, and Kubernetes-native tooling in production.</div>
-      </div>
-      <div class="track-card">
-        <div class="track-icon">🤖</div>
-        <div class="track-name">AI &amp; ML</div>
-        <div class="track-desc">AI agents on Kubernetes, LLM inference, MLOps, agentic platforms, and GenAI observability.</div>
-      </div>
-      <div class="track-card">
-        <div class="track-icon">🏗️</div>
-        <div class="track-name">Platform Engineering</div>
-        <div class="track-desc">Internal developer platforms, golden paths, developer experience, and platform-as-a-product thinking.</div>
-      </div>
-      <div class="track-card">
-        <div class="track-icon">🔒</div>
-        <div class="track-name">Security</div>
-        <div class="track-desc">Cloud security, supply chain security, policy-as-code, compliance frameworks, and threat detection.</div>
-      </div>
-      <div class="track-card">
-        <div class="track-icon">💡</div>
-        <div class="track-name">Other</div>
-        <div class="track-desc">Cloud cost optimisation, observability platforms, cryptography, and cross-cutting cloud-native topics.</div>
-      </div>
-    </div>
-  </div>
-  <style>
-    @media (max-width: 1024px) {
-      #tracks .container > div[style*="repeat(5, 1fr)"] {
-        grid-template-columns: repeat(3, 1fr) !important;
-      }
-    }
-    @media (max-width: 640px) {
-      #tracks .container > div[style*="repeat(5, 1fr)"],
-      #tracks .container > div[style*="repeat(3, 1fr)"] {
-        grid-template-columns: repeat(2, 1fr) !important;
-      }
-    }
-    @media (max-width: 400px) {
-      #tracks .container > div {
-        grid-template-columns: 1fr !important;
-      }
-    }
-  </style>
-</section>
-
-<!-- SECTION 5: Speakers -->
-<section id="speakers" class="section section-alt reveal">
-  <div class="container">
-    <div class="section-tag">SPEAKERS</div>
-    <h2 class="section-title">Confirmed Speakers</h2>
-    <div class="accent-line"></div>
-    <p class="section-lead">21 speakers across 17 talks at CloudCon Sydney 2026.</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.25rem; margin-top: 2.5rem;">
-
-      <a class="speaker-card" href="abstracts/2026/AdamCassarDanielDAlessandro/" data-talk="the-bot-might-be-your-customer">
-        <img src="images/speakers/headshots/AdamCassar.png" alt="Adam Cassar" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Adam Cassar</div>
-        <div class="speaker-title">Co-Founder &amp; Head of Security Engineering</div>
-        <div class="speaker-company">Peakhour.io</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/AlexEze/" data-talk="operators-as-data-why-lifecycle">
-        <img src="images/speakers/headshots/AlexEze.png" alt="Alex Eze" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Alex Eze</div>
-        <div class="speaker-title">Infrastructure Developer</div>
-        <div class="speaker-company">NHS</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/AndrewJeffree/" data-talk="argocd-16-000-apps">
-        <img src="images/speakers/headshots/AndrewJeffree.png" alt="Andrew Jeffree" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Andrew Jeffree</div>
-        <div class="speaker-title">Senior Staff Engineer</div>
-        <div class="speaker-company">Mitti</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/AnupamPhoghat/" data-talk="the-telemetry-trap-building-meaningful-open">
-        <img src="images/speakers/headshots/AnupamPhoghat.png" alt="Anupam Phoghat" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Anupam Phoghat</div>
-        <div class="speaker-title">Principal</div>
-        <div class="speaker-company">Core-X</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/CharlotteFleming/" data-talk="ai-and-platform-maturity-the-foundations">
-        <img src="images/speakers/headshots/CharlotteFleming.png" alt="Charlotte Fleming" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Charlotte Fleming</div>
-        <div class="speaker-title">Researcher, Developer Relations</div>
-        <div class="speaker-company">Octopus Deploy</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/AdamCassarDanielDAlessandro/" data-talk="the-bot-might-be-your-customer">
-        <img src="images/speakers/headshots/DanielDAlessandro.png" alt="Daniel D'Alessandro" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Daniel D'Alessandro</div>
-        <div class="speaker-title">Co-Founder &amp; Head of Performance and Delivery</div>
-        <div class="speaker-company">Peakhour.io</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/ShengChenFrankFan/" data-talk="building-hybrid-ai-systems-edge">
-        <img src="images/speakers/headshots/FrankFan.png" alt="Frank Fan" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Frank Fan</div>
-        <div class="speaker-title">Principal Container Solution Architect</div>
-        <div class="speaker-company">AWS</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/TatianaSelezneva/" data-talk="how-kubernetes-gets-released-a-contributor-s">
-        <img src="images/speakers/headshots/TatianaSelezneva.png" alt="Tatiana Selezneva" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Tatiana Selezneva</div>
-        <div class="speaker-title">Engineering Manager</div>
-        <div class="speaker-company">REA Group</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/GajanKugamoorthy/" data-talk="provenance-for-ai-agent-skills">
-        <img src="images/speakers/headshots/GajanKugamoorthy.png" alt="Gajan Kugamoorthy" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Gajan Kugamoorthy</div>
-        <div class="speaker-title">Senior Consultant</div>
-        <div class="speaker-company">Vivanti</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/JacobTaylorVasiliosSyrakis/" data-talk="i-m-behind-seven-proxies-demystifying">
-        <img src="images/speakers/headshots/JacobTaylor.png" alt="Jacob Taylor" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Jacob Taylor</div>
-        <div class="speaker-title">Staff Engineer</div>
-        <div class="speaker-company">Canva</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/LizFongJones/" data-talk="building-a-serverless-airplane-tracker">
-        <img src="images/speakers/headshots/LizFongJones.png" alt="Liz Fong-Jones" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Liz Fong-Jones</div>
-        <div class="speaker-title">Technical Fellow</div>
-        <div class="speaker-company">Honeycomb.io</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/MichaelFornaroSamiAlakus/" data-talk="streaming-under-fire">
-        <img src="images/speakers/headshots/MichaelFornaro.png" alt="Michael Fornaro" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Michael Fornaro</div>
-        <div class="speaker-title">Staff DevOps Engineer</div>
-        <div class="speaker-company">Easygo</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/MitsuhiroShibuya/" data-talk="when-your-circuit-breaker-backfires-outlier">
-        <img src="images/speakers/headshots/MitsuhiroShibuya.png" alt="Mitsuhiro Shibuya" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Mitsuhiro Shibuya</div>
-        <div class="speaker-title">Site Reliability Engineer</div>
-        <div class="speaker-company">Mercari</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/OlgaMirensky/" data-talk="who-s-stealing-my-cpu-catching">
-        <img src="images/speakers/headshots/OlgaMirensky.png" alt="Olga Mirensky" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Olga Mirensky</div>
-        <div class="speaker-title">Senior Staff Site Reliability Engineer</div>
-        <div class="speaker-company">Ping Identity</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/OsamaOkunbo/" data-talk="the-day-i-found-out">
-        <img src="images/speakers/headshots/OsamaOkunbo.png" alt="Osama Okunbo" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Osama Okunbo</div>
-        <div class="speaker-title">Security Engineer</div>
-        <div class="speaker-company">Immibuddy</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/MichaelFornaroSamiAlakus/" data-talk="streaming-under-fire">
-        <img src="images/speakers/headshots/SamiAlakus.png" alt="Sami Alakus" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Sami Alakus</div>
-        <div class="speaker-title">Engineering Manager</div>
-        <div class="speaker-company">Easygo</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/SaurabhMishra/" data-talk="platform-patterns-for-ai-on-k8s">
-        <img src="images/speakers/headshots/SaurabhMishra.png" alt="Saurabh Mishra" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Saurabh Mishra</div>
-        <div class="speaker-title">Lead Consultant</div>
-        <div class="speaker-company">Vodafone</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/ShengChenFrankFan/" data-talk="building-hybrid-ai-systems-edge">
-        <img src="images/speakers/headshots/ShengChen.png" alt="Sheng Chen" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Sheng Chen</div>
-        <div class="speaker-title">Sr. Solutions Architect</div>
-        <div class="speaker-company">AWS</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/JacobTaylorVasiliosSyrakis/" data-talk="i-m-behind-seven-proxies-demystifying">
-        <img src="images/speakers/headshots/VasiliosSyrakis.png" alt="Vasilios Syrakis" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Vasilios Syrakis</div>
-        <div class="speaker-title">Senior Systems Engineer</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/WendyHa/" data-talk="becoming-a-cncf-contributor">
-        <img src="images/speakers/headshots/WendyHa.png" alt="Wendy Ha" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Wendy Ha</div>
-        <div class="speaker-title">Software Engineer</div>
-        <div class="speaker-company">SEEK</div>
-      </a>
-
-      <a class="speaker-card" href="abstracts/2026/WohShonPhoon/" data-talk="cloud-native-global-load-balancing">
-        <img src="images/speakers/headshots/WohShonPhoon.png" alt="Woh Shon Phoon" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Woh Shon Phoon</div>
-        <div class="speaker-title">Solutions Architect</div>
-        <div class="speaker-company">Nutanix</div>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- SECTION 5b: Announced Sessions -->
-<section id="sessions" class="section reveal">
-  <div class="container">
-    <div class="section-tag">PROGRAM</div>
-    <h2 class="section-title">Announced Sessions</h2>
-    <div class="accent-line"></div>
-    <p class="section-lead">17 talks on Tuesday 10 November 2026, all in the Cockle Bay Room. See the <a href="#schedule" style="color:var(--blue-light);">full schedule</a> for times.</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; margin-top: 2.5rem;">
-
-      <a class="talk-card" href="abstracts/2026/LizFongJones/" data-talk="building-a-serverless-airplane-tracker">
-        <div class="talk-format">Lightning · 5 min</div>
-        <div class="talk-title">Building a serverless airplane tracker</div>
-        <div class="talk-speakers">Liz Fong-Jones, Honeycomb.io</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/OlgaMirensky/" data-talk="who-s-stealing-my-cpu-catching">
-        <div class="talk-format">20 min</div>
-        <div class="talk-title">Who's Stealing My CPU? Catching Noisy Neighbours with eBPF on Kubernetes</div>
-        <div class="talk-speakers">Olga Mirensky, Ping Identity</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/MitsuhiroShibuya/" data-talk="when-your-circuit-breaker-backfires-outlier">
-        <div class="talk-format">20 min</div>
-        <div class="talk-title">When your circuit breaker backfires — outlier detection in Istio and Envoy</div>
-        <div class="talk-speakers">Mitsuhiro Shibuya, Mercari</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/CharlotteFleming/" data-talk="ai-and-platform-maturity-the-foundations">
-        <div class="talk-format">Lightning · 5 min</div>
-        <div class="talk-title">AI and platform maturity: the foundations that help AI deliver</div>
-        <div class="talk-speakers">Charlotte Fleming, Octopus Deploy</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/AdamCassarDanielDAlessandro/" data-talk="the-bot-might-be-your-customer">
-        <div class="talk-format">20 min</div>
-        <div class="talk-title">The Bot Might Be Your Customer - Rethinking Traffic Management</div>
-        <div class="talk-speakers">Adam Cassar, Peakhour.io &amp; Daniel D'Alessandro, Peakhour.io</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/JacobTaylorVasiliosSyrakis/" data-talk="i-m-behind-seven-proxies-demystifying">
-        <div class="talk-format">20 min</div>
-        <div class="talk-title">I'm Behind Seven Proxies: Demystifying Envoy on Kubernetes</div>
-        <div class="talk-speakers">Jacob Taylor, Canva &amp; Vasilios Syrakis</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/TatianaSelezneva/" data-talk="how-kubernetes-gets-released-a-contributor-s">
-        <div class="talk-format">20 min</div>
-        <div class="talk-title">How Kubernetes Gets Released: A Contributor’s View from the Release Team</div>
-        <div class="talk-speakers">Tatiana Selezneva, REA Group</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/AnupamPhoghat/" data-talk="the-telemetry-trap-building-meaningful-open">
-        <div class="talk-format">20 min</div>
-        <div class="talk-title">The Telemetry Trap: Building Meaningful Open-Source Observability for Multi-Agent Systems</div>
-        <div class="talk-speakers">Anupam Phoghat, Core-X</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/AlexEze/" data-talk="operators-as-data-why-lifecycle">
-        <div class="talk-format">Lightning · 5 min</div>
-        <div class="talk-title">Operators as Data: Why Lifecycle is Not a Separate Problem</div>
-        <div class="talk-speakers">Alex Eze, NHS</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/OsamaOkunbo/" data-talk="the-day-i-found-out">
-        <div class="talk-format">20 min</div>
-        <div class="talk-title">The Day I Found Out My Policies Were Off</div>
-        <div class="talk-speakers">Osama Okunbo, Immibuddy</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/MichaelFornaroSamiAlakus/" data-talk="streaming-under-fire">
-        <div class="talk-format">20 min</div>
-        <div class="talk-title">Streaming Under Fire</div>
-        <div class="talk-speakers">Michael Fornaro, Easygo &amp; Sami Alakus, Easygo</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/SaurabhMishra/" data-talk="platform-patterns-for-ai-on-k8s">
-        <div class="talk-format">20 min</div>
-        <div class="talk-title">Platform Patterns for AI on K8s: Admission, Isolation &amp; Observability That Work</div>
-        <div class="talk-speakers">Saurabh Mishra, Vodafone</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/AndrewJeffree/" data-talk="argocd-16-000-apps">
-        <div class="talk-format">20 min</div>
-        <div class="talk-title">ArgoCD, 16,000 Apps, One Cluster</div>
-        <div class="talk-speakers">Andrew Jeffree, Mitti</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/WohShonPhoon/" data-talk="cloud-native-global-load-balancing">
-        <div class="talk-format">20 min</div>
-        <div class="talk-title">Cloud Native Global Load Balancing with K8gb</div>
-        <div class="talk-speakers">Woh Shon Phoon, Nutanix</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/WendyHa/" data-talk="becoming-a-cncf-contributor">
-        <div class="talk-format">Lightning · 5 min</div>
-        <div class="talk-title">Becoming a CNCF Contributor with 1 Hour a Week</div>
-        <div class="talk-speakers">Wendy Ha, SEEK</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/GajanKugamoorthy/" data-talk="provenance-for-ai-agent-skills">
-        <div class="talk-format">20 min</div>
-        <div class="talk-title">Provenance for AI Agent Skills</div>
-        <div class="talk-speakers">Gajan Kugamoorthy, Vivanti</div>
-      </a>
-
-      <a class="talk-card" href="abstracts/2026/ShengChenFrankFan/" data-talk="building-hybrid-ai-systems-edge">
-        <div class="talk-format">20 min</div>
-        <div class="talk-title">Building Hybrid AI Systems: Edge Inferencing Meets Cloud Reasoning</div>
-        <div class="talk-speakers">Sheng Chen, AWS &amp; Frank Fan, AWS</div>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- SECTION 5c: Past Speakers -->
-<section id="past-speakers" class="section section-alt reveal">
-  <div class="container">
-    <div class="section-tag">ALUMNI</div>
-    <h2 class="section-title">Past Speakers (CloudCon 2025)</h2>
-    <div class="accent-line"></div>
-    <p class="section-lead">Practitioners who shared real-world cloud-native experience at CloudCon Sydney 2025.</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.25rem; margin-top: 2.5rem;">
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/AdamCassar.png" alt="Adam Cassar" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Adam Cassar</div>
-        <div class="speaker-title">Co-Founder &amp; Head of Security Engineering</div>
-        <div class="speaker-company">Peakhour.IO</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/AdrianCole.png" alt="Adrian Cole" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Adrian Cole</div>
-        <div class="speaker-title">Principal Engineer</div>
-        <div class="speaker-company">Tetrate</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/AnatolyLitovsky.png" alt="Anatoly Litovsky" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Anatoly Litovsky</div>
-        <div class="speaker-company">Glasswing</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/ArturRajski.png" alt="Artur Rajski" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Artur Rajski</div>
-        <div class="speaker-title">Software Engineer</div>
-        <div class="speaker-company">Zepto</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/AviShua.png" alt="Avi Shua" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Avi Shua</div>
-        <div class="speaker-title">Chief Innovation Officer &amp; Co-Founder</div>
-        <div class="speaker-company">Orca Security</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/BojanZivic.png" alt="Bojan Zivic" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Bojan Zivic</div>
-        <div class="speaker-title">AWS Ambassador</div>
-        <div class="speaker-company">AWS</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/BradMcCoy.png" alt="Brad McCoy" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Brad McCoy</div>
-        <div class="speaker-company">Cuscal</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/CarlosSantana.png" alt="Carlos Santana" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Carlos Santana</div>
-        <div class="speaker-title">Sr. Specialist Solutions Architect</div>
-        <div class="speaker-company">AWS</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/FaisalMasood.png" alt="Faisal Masood" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Faisal Masood</div>
-        <div class="speaker-title">Container Specialist</div>
-        <div class="speaker-company">AWS</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/FrankFan.png" alt="Frank Fan" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Frank Fan</div>
-        <div class="speaker-title">Sr. Container Solutions Architect</div>
-        <div class="speaker-company">AWS</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/GajanKugamoorthy.png" alt="Gajan Kugamoorthy" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Gajan Kugamoorthy</div>
-        <div class="speaker-title">Senior Consultant</div>
-        <div class="speaker-company">Vivanti</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/GeraldBachlmayr.png" alt="Gerald Bachlmayr" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Gerald Bachlmayr</div>
-        <div class="speaker-title">Principal Cloud Architect</div>
-        <div class="speaker-company">Patterned Security</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/HarpreetSingh.png" alt="Harpreet Singh" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Harpreet Singh</div>
-        <div class="speaker-title">Staff Software Engineer</div>
-        <div class="speaker-company">Rokt</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/JamesBannan.png" alt="James Bannan" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">James Bannan</div>
-        <div class="speaker-title">Principal Security Consultant</div>
-        <div class="speaker-company">CyberCX</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/JohnnyMirza.png" alt="Johnny Mirza" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Johnny Mirza</div>
-        <div class="speaker-title">Solution Architect</div>
-        <div class="speaker-company">ClickHouse</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/LeonSeng.png" alt="Leon Seng" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Leon Seng</div>
-        <div class="speaker-title">Solutions Engineer</div>
-        <div class="speaker-company">F5</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/MatthewCasperson.png" alt="Matthew Casperson" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Matthew Casperson</div>
-        <div class="speaker-title">Solutions Engineer</div>
-        <div class="speaker-company">Octopus Deploy</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/MichaelFornaro.png" alt="Michael Fornaro" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Michael Fornaro</div>
-        <div class="speaker-company">Easygo</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/MiguelEliasdosSantos.png" alt="Miguel Elias dos Santos" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Miguel Elias dos Santos</div>
-        <div class="speaker-title">Platform Engineer</div>
-        <div class="speaker-company">SafetyCulture</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/PaulOReilly.png" alt="Paul O'Reilly" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Paul O'Reilly</div>
-        <div class="speaker-title">Technical Expert</div>
-        <div class="speaker-company">Octopus Deploy</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/PraneetChandra.png" alt="Praneet Chandra" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Praneet Chandra</div>
-        <div class="speaker-title">Sr. Director, Cloud Economics</div>
-        <div class="speaker-company">CloudKeeper</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/PrithviRaj.png" alt="Prithvi Raj" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Prithvi Raj</div>
-        <div class="speaker-company">Mirantis</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/RadKanapathipillai.png" alt="Rad Kanapathipillai" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Rad Kanapathipillai</div>
-        <div class="speaker-company">DevOps1</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/SamDwyer.png" alt="Sam Dwyer" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Sam Dwyer</div>
-        <div class="speaker-company">Nine</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/TatsatMishra.png" alt="Tatsat (Tats) Mishra" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Tatsat (Tats) Mishra</div>
-        <div class="speaker-company">Microsoft</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/WendyHa.png" alt="Wendy Ha" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Wendy Ha</div>
-        <div class="speaker-company">SEEK</div>
-      </div>
-
-      <div class="speaker-card">
-        <img src="images/speakers/headshots/WillVelida.png" alt="Will Velida" loading="lazy" onerror="this.src='images/speakers/headshots/placeholder.png'">
-        <div class="speaker-name">Will Velida</div>
-        <div class="speaker-company">Microsoft</div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- SECTION 6: Testimonial -->
-<section id="testimonial" style="background: var(--bg-2); padding: 80px 1.5rem;">
-  <div style="max-width: 800px; margin: 0 auto;">
-    <div style="border-left: 4px solid var(--blue); padding-left: 2rem;">
-      <span style="font-size: 4rem; color: var(--blue); opacity: 0.4; font-family: Georgia; line-height: 0.5; display: block; margin-bottom: 0.5rem;">&ldquo;</span>
-      <p style="font-size: clamp(1.15rem, 2.5vw, 1.5rem); font-style: italic; color: var(--text); line-height: 1.75; margin-bottom: 1.25rem;">CloudCon is exactly what the Australian cloud-native community needed: real engineers sharing real lessons from production, not marketing fluff. I came back with three ideas I could use on Monday morning.</p>
-      <div style="color: var(--blue-light); font-weight: 600; font-family: var(--font-head);">Past Attendee · Platform Engineer, Financial Services</div>
-    </div>
-  </div>
-</section>
-
-<!-- SECTION 7: Schedule -->
-<section id="schedule" class="section reveal">
-  <div class="container">
-    <div class="section-tag">AGENDA</div>
-    <h2 class="section-title">Full Schedule</h2>
-    <div class="accent-line"></div>
-
-<!-- SCHEDULE START -->
-    <p class="section-lead">Day 1 is workshops day: two parallel hands-on workshops in the morning and one in the afternoon. Day 2 is a single track of talks, all in the Cockle Bay Room, so you never have to choose. Select a session for its abstract and speaker details.</p>
-
-    <div class="schedule-day-label">Day 1 &middot; Monday 9 November 2026</div>
-    <div class="timetable">
-      <div class="timetable-header">
-        <div>Time</div>
-        <div>Session</div>
-        <div>Length</div>
-      </div>
-
-        <a class="timetable-row type-workshop" href="abstracts/2026/AWSWorkshopGenAI/">
-          <div class="session-time">9:30 &ndash; 12:00</div>
-          <div>
-            <div class="session-title-cell">Hosting and Scaling GenAI Workloads on Amazon EKS</div>
-            <div class="session-speaker-name">Frank Fan, Sheng Chen, Navya Srivastava &amp; Parikshit Patel, AWS &middot; Cockle Bay Room 1<span class="session-len-inline"> &middot; 2.5 hours</span></div>
-          </div>
-          <div class="session-room">2.5 hours</div>
-        </a>
-
-        <a class="timetable-row type-workshop" href="abstracts/2026/CommvaultWorkshop/">
-          <div class="session-time">9:30 &ndash; 12:00</div>
-          <div>
-            <div class="session-title-cell">Race to Recover: Mission Earth</div>
-            <div class="session-speaker-name">Tirslen Pather &amp; Steve Ng, Commvault &middot; Cockle Bay Room 2<span class="session-len-inline"> &middot; 2.5 hours</span></div>
-          </div>
-          <div class="session-room">2.5 hours</div>
-        </a>
-
-        <div class="timetable-row type-break">
-          <div class="session-time">12:00 &ndash; 1:30</div>
-          <div><div class="session-title-cell">Break</div></div>
-          <div class="session-room">&ndash;</div>
-        </div>
-
-        <a class="timetable-row type-workshop" href="abstracts/2026/ChainguardWorkshop/">
-          <div class="session-time">1:30 &ndash; 4:00</div>
-          <div>
-            <div class="session-title-cell">Break It, Fix It: Hands-On Container and Library Supply Chain Security</div>
-            <div class="session-speaker-name">Andrew Dean, Chainguard &middot; Cockle Bay Room<span class="session-len-inline"> &middot; 2.5 hours</span></div>
-          </div>
-          <div class="session-room">2.5 hours</div>
-        </a>
-
-        <div class="timetable-row type-networking">
-          <div class="session-time">From 4:15</div>
-          <div>
-            <div class="session-title-cell">Welcome Drinks</div>
-            <div class="session-speaker-name">Planar, Shop C08, Ground Floor, ICC Sydney (downstairs)</div>
-          </div>
-          <div class="session-room">&ndash;</div>
-        </div>
-    </div>
-
-    <div class="schedule-day-label" style="margin-top: 2.25rem;">Day 2 &middot; Tuesday 10 November 2026</div>
-    <div class="timetable">
-      <div class="timetable-header">
-        <div>Time</div>
-        <div>Session</div>
-        <div>Length</div>
-      </div>
-
-        <div class="timetable-row type-break">
-          <div class="session-time">8:30 &ndash; 9:15</div>
-          <div><div class="session-title-cell">Registration</div></div>
-          <div class="session-room">45 min</div>
-        </div>
-
-        <div class="timetable-row">
-          <div class="session-time">9:15 &ndash; 9:40</div>
-          <div>
-            <div class="session-title-cell">Welcome</div>
-            <div class="session-speaker-name">Conference Organisers<span class="session-len-inline"> &middot; 25 min</span></div>
-          </div>
-          <div class="session-room">25 min</div>
-        </div>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/OlgaMirensky/" data-talk="who-s-stealing-my-cpu-catching">
-          <div class="session-time">9:40 &ndash; 10:00</div>
-          <div>
-            <div class="session-title-cell">Who's Stealing My CPU? Catching Noisy Neighbours with eBPF on Kubernetes</div>
-            <div class="session-speaker-name">Olga Mirensky, Ping Identity<span class="session-len-inline"> &middot; 20 min</span></div>
-          </div>
-          <div class="session-room">20 min</div>
-        </a>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/JacobTaylorVasiliosSyrakis/" data-talk="i-m-behind-seven-proxies-demystifying">
-          <div class="session-time">10:00 &ndash; 10:20</div>
-          <div>
-            <div class="session-title-cell">I'm Behind Seven Proxies: Demystifying Envoy on Kubernetes</div>
-            <div class="session-speaker-name">Jacob Taylor, Canva &amp; Vasilios Syrakis<span class="session-len-inline"> &middot; 20 min</span></div>
-          </div>
-          <div class="session-room">20 min</div>
-        </a>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/WohShonPhoon/" data-talk="cloud-native-global-load-balancing">
-          <div class="session-time">10:20 &ndash; 10:40</div>
-          <div>
-            <div class="session-title-cell">Cloud Native Global Load Balancing with K8gb</div>
-            <div class="session-speaker-name">Woh Shon Phoon, Nutanix<span class="session-len-inline"> &middot; 20 min</span></div>
-          </div>
-          <div class="session-room">20 min</div>
-        </a>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/AlexEze/" data-talk="operators-as-data-why-lifecycle">
-          <div class="session-time">10:40 &ndash; 10:45</div>
-          <div>
-            <div class="session-title-cell">Operators as Data: Why Lifecycle is Not a Separate Problem</div>
-            <div class="session-speaker-name">Alex Eze, NHS<span class="session-len-inline"> &middot; Lightning &middot; 5 min</span></div>
-          </div>
-          <div class="session-room">Lightning &middot; 5 min</div>
-        </a>
-
-        <div class="timetable-row type-break">
-          <div class="session-time">10:45 &ndash; 11:15</div>
-          <div><div class="session-title-cell">Morning Tea</div></div>
-          <div class="session-room">30 min</div>
-        </div>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/MichaelFornaroSamiAlakus/" data-talk="streaming-under-fire">
-          <div class="session-time">11:15 &ndash; 11:35</div>
-          <div>
-            <div class="session-title-cell">Streaming Under Fire</div>
-            <div class="session-speaker-name">Michael Fornaro &amp; Sami Alakus, Easygo<span class="session-len-inline"> &middot; 20 min</span></div>
-          </div>
-          <div class="session-room">20 min</div>
-        </a>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/AndrewJeffree/" data-talk="argocd-16-000-apps">
-          <div class="session-time">11:35 &ndash; 11:55</div>
-          <div>
-            <div class="session-title-cell">ArgoCD, 16,000 Apps, One Cluster</div>
-            <div class="session-speaker-name">Andrew Jeffree, Mitti<span class="session-len-inline"> &middot; 20 min</span></div>
-          </div>
-          <div class="session-room">20 min</div>
-        </a>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/AdamCassarDanielDAlessandro/" data-talk="the-bot-might-be-your-customer">
-          <div class="session-time">11:55 &ndash; 12:15</div>
-          <div>
-            <div class="session-title-cell">The Bot Might Be Your Customer - Rethinking Traffic Management</div>
-            <div class="session-speaker-name">Adam Cassar &amp; Daniel D'Alessandro, Peakhour.io<span class="session-len-inline"> &middot; 20 min</span></div>
-          </div>
-          <div class="session-room">20 min</div>
-        </a>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/TatianaSelezneva/" data-talk="how-kubernetes-gets-released-a-contributor-s">
-          <div class="session-time">12:15 &ndash; 12:35</div>
-          <div>
-            <div class="session-title-cell">How Kubernetes Gets Released: A Contributor’s View from the Release Team</div>
-            <div class="session-speaker-name">Tatiana Selezneva, REA Group<span class="session-len-inline"> &middot; 20 min</span></div>
-          </div>
-          <div class="session-room">20 min</div>
-        </a>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/WendyHa/" data-talk="becoming-a-cncf-contributor">
-          <div class="session-time">12:35 &ndash; 12:40</div>
-          <div>
-            <div class="session-title-cell">Becoming a CNCF Contributor with 1 Hour a Week</div>
-            <div class="session-speaker-name">Wendy Ha, SEEK<span class="session-len-inline"> &middot; Lightning &middot; 5 min</span></div>
-          </div>
-          <div class="session-room">Lightning &middot; 5 min</div>
-        </a>
-
-        <div class="timetable-row type-networking">
-          <div class="session-time">12:40 &ndash; 1:25</div>
-          <div><div class="session-title-cell">Networking Lunch</div></div>
-          <div class="session-room">45 min</div>
-        </div>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/SaurabhMishra/" data-talk="platform-patterns-for-ai-on-k8s">
-          <div class="session-time">1:25 &ndash; 1:45</div>
-          <div>
-            <div class="session-title-cell">Platform Patterns for AI on K8s: Admission, Isolation &amp; Observability That Work</div>
-            <div class="session-speaker-name">Saurabh Mishra, Vodafone<span class="session-len-inline"> &middot; 20 min</span></div>
-          </div>
-          <div class="session-room">20 min</div>
-        </a>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/AnupamPhoghat/" data-talk="the-telemetry-trap-building-meaningful-open">
-          <div class="session-time">1:45 &ndash; 2:05</div>
-          <div>
-            <div class="session-title-cell">The Telemetry Trap: Building Meaningful Open-Source Observability for Multi-Agent Systems</div>
-            <div class="session-speaker-name">Anupam Phoghat, Core-X<span class="session-len-inline"> &middot; 20 min</span></div>
-          </div>
-          <div class="session-room">20 min</div>
-        </a>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/CharlotteFleming/" data-talk="ai-and-platform-maturity-the-foundations">
-          <div class="session-time">2:05 &ndash; 2:10</div>
-          <div>
-            <div class="session-title-cell">AI and platform maturity: the foundations that help AI deliver</div>
-            <div class="session-speaker-name">Charlotte Fleming, Octopus Deploy<span class="session-len-inline"> &middot; Lightning &middot; 5 min</span></div>
-          </div>
-          <div class="session-room">Lightning &middot; 5 min</div>
-        </a>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/GajanKugamoorthy/" data-talk="provenance-for-ai-agent-skills">
-          <div class="session-time">2:10 &ndash; 2:30</div>
-          <div>
-            <div class="session-title-cell">Provenance for AI Agent Skills</div>
-            <div class="session-speaker-name">Gajan Kugamoorthy, Vivanti<span class="session-len-inline"> &middot; 20 min</span></div>
-          </div>
-          <div class="session-room">20 min</div>
-        </a>
-
-        <div class="timetable-row type-break">
-          <div class="session-time">2:30 &ndash; 3:15</div>
-          <div><div class="session-title-cell">Afternoon Tea</div></div>
-          <div class="session-room">45 min</div>
-        </div>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/ShengChenFrankFan/" data-talk="building-hybrid-ai-systems-edge">
-          <div class="session-time">3:15 &ndash; 3:35</div>
-          <div>
-            <div class="session-title-cell">Building Hybrid AI Systems: Edge Inferencing Meets Cloud Reasoning</div>
-            <div class="session-speaker-name">Sheng Chen &amp; Frank Fan, AWS<span class="session-len-inline"> &middot; 20 min</span></div>
-          </div>
-          <div class="session-room">20 min</div>
-        </a>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/MitsuhiroShibuya/" data-talk="when-your-circuit-breaker-backfires-outlier">
-          <div class="session-time">3:35 &ndash; 3:55</div>
-          <div>
-            <div class="session-title-cell">When your circuit breaker backfires — outlier detection in Istio and Envoy</div>
-            <div class="session-speaker-name">Mitsuhiro Shibuya, Mercari<span class="session-len-inline"> &middot; 20 min</span></div>
-          </div>
-          <div class="session-room">20 min</div>
-        </a>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/LizFongJones/" data-talk="building-a-serverless-airplane-tracker">
-          <div class="session-time">3:55 &ndash; 4:00</div>
-          <div>
-            <div class="session-title-cell">Building a serverless airplane tracker</div>
-            <div class="session-speaker-name">Liz Fong-Jones, Honeycomb.io<span class="session-len-inline"> &middot; Lightning &middot; 5 min</span></div>
-          </div>
-          <div class="session-room">Lightning &middot; 5 min</div>
-        </a>
-
-        <a class="timetable-row is-talk" href="abstracts/2026/SponsorPanel/" data-talk="ai-writes-the-code-who-checks-it">
-          <div class="session-time">4:00 &ndash; 4:20</div>
-          <div>
-            <div class="session-title-cell">Sponsor Panel</div>
-            <div class="session-speaker-name">Panel: Tirslen Pather, Commvault; Andrew Dean, Chainguard; Woh Shon Phoon, Nutanix<span class="session-len-inline"> &middot; 20 min</span></div>
-          </div>
-          <div class="session-room">Panel &middot; 20 min</div>
-        </a>
-
-        <div class="timetable-row">
-          <div class="session-time">4:20 &ndash; 4:30</div>
-          <div>
-            <div class="session-title-cell">Prizes and Closing</div>
-            <div class="session-speaker-name">Conference Organisers<span class="session-len-inline"> &middot; 10 min</span></div>
-          </div>
-          <div class="session-room">10 min</div>
-        </div>
-
-    </div>
-<!-- SCHEDULE END -->
-  </div>
-</section>
-
-<!-- PART2_END -->
-<!-- ============================================================
-     PART 3 — Highlights · Sponsors · Venue · CFP · FAQ · Footer + JS
-     Agent 3 of 3
-     ============================================================ -->
-
-<!-- ============================================================
-     SECTION: Highlights
-     ============================================================ -->
-<section id="highlights" class="section section-alt reveal">
-  <div class="container">
-    <p class="section-tag">COMMUNITY</p>
-    <h2 class="section-title">See What You Missed</h2>
-    <div class="accent-line"></div>
-    <p class="section-lead" style="text-align:center;">Watch talks and highlights from past KCD Australia events on our YouTube channel.</p>
-
-    <div style="max-width:560px; margin:0 auto;">
-      <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:14px; border:1px solid var(--border);">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/WzoMIP-S2ws" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <p style="text-align:center; margin-top:1rem;">
-        <a href="https://youtube.com/shorts/WzoMIP-S2ws" target="_blank" rel="noopener noreferrer" style="color:var(--blue-light)">View all talks on YouTube →</a>
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     SECTION: Sponsors
-     ============================================================ -->
-<section id="sponsors" class="section reveal">
-  <div class="container">
-    <p class="section-tag">SPONSORS</p>
-    <h2 class="section-title">Our 2026 Sponsors</h2>
-    <div class="accent-line"></div>
-    <p class="section-lead" style="text-align:center; margin-left:auto; margin-right:auto;">CloudCon Sydney 2026 is made possible by these organisations. Thank you for supporting the cloud-native community.</p>
-
-    <div style="margin-top: 2.5rem;">
-
-      <div class="sponsor-tier">
-        <div class="tier-heading">Diamond Sponsor</div>
-        <div class="sponsor-row">
-        <a class="sponsor-logo sponsor-tile" href="https://www.nutanix.com" target="_blank" rel="noopener noreferrer" aria-label="Nutanix" style="width:340px;">
-          <img src="images/sponsors/nutanix.svg" alt="Nutanix" style="height:72px; max-width:100%; width:auto;">
-        </a>
-        </div>
-      </div>
-
-      <div class="sponsor-tier">
-        <div class="tier-heading">Platinum Sponsors</div>
-        <div class="sponsor-row">
-        <a class="sponsor-logo sponsor-tile" href="https://www.chainguard.dev" target="_blank" rel="noopener noreferrer" aria-label="Chainguard" style="width:280px;">
-          <img src="images/sponsors/chainguard.png" alt="Chainguard" style="height:52px; max-width:100%; width:auto;">
-        </a>
-        <a class="sponsor-logo sponsor-tile" href="https://www.clumio.com/" target="_blank" rel="noopener noreferrer" aria-label="Commvault" style="width:280px;">
-          <img src="images/sponsors/commvault.svg" alt="Commvault" style="height:52px; max-width:100%; width:auto;">
-        </a>
-        </div>
-      </div>
-
-      <div class="sponsor-tier">
-        <div class="tier-heading">Gold Sponsors</div>
-        <div class="sponsor-row">
-        <a class="sponsor-logo sponsor-tile" href="https://aws.amazon.com" target="_blank" rel="noopener noreferrer" aria-label="AWS" style="width:280px;">
-          <img src="images/aws_logo.png" alt="AWS" style="height:46px; max-width:100%; width:auto;">
-        </a>
-        <a class="sponsor-logo sponsor-tile" href="https://octopus.com" target="_blank" rel="noopener noreferrer" aria-label="Octopus Deploy" style="width:280px;">
-          <img src="images/sponsors/octopus.svg" alt="Octopus Deploy" style="height:46px; max-width:100%; width:auto;">
-        </a>
-        </div>
-      </div>
-
-      <div class="sponsor-tier">
-        <div class="tier-heading">Silver Sponsors</div>
-        <div class="sponsor-row">
-        <a class="sponsor-logo sponsor-tile" href="https://grafana.com" target="_blank" rel="noopener noreferrer" aria-label="Grafana Labs" style="width:200px;">
-          <img src="images/grafana.png" alt="Grafana Labs" style="height:64px; max-width:100%; width:auto;">
-        </a>
-        <a class="sponsor-logo sponsor-tile" href="https://circumvent.io" target="_blank" rel="noopener noreferrer" aria-label="Circumvent" style="width:200px;">
-          <img src="images/sponsors/circumvent.svg" alt="Circumvent" style="height:38px; max-width:100%; width:auto;">
-        </a>
-        <a class="sponsor-logo sponsor-tile" href="https://www.elastic.co" target="_blank" rel="noopener noreferrer" aria-label="Elastic" style="width:200px;">
-          <img src="images/elastic_logo.png" alt="Elastic" style="height:38px; max-width:100%; width:auto;">
-        </a>
-        </div>
-      </div>
-
-      <div class="sponsor-tier sponsor-row">
-        <div>
-          <div class="tier-heading">Coffee Cart Sponsor</div>
-        <a class="sponsor-logo sponsor-tile" href="https://easygo.io" target="_blank" rel="noopener noreferrer" aria-label="Easygo" style="width:220px;">
-          <img src="images/sponsors/easygo.svg" alt="Easygo" style="height:34px; max-width:100%; width:auto;">
-        </a>
-        </div>
-        <div>
-          <div class="tier-heading">Welcome Reception Sponsor</div>
-        <a class="sponsor-logo sponsor-tile" href="https://odysseycloud.io" target="_blank" rel="noopener noreferrer" aria-label="Odyssey Cloud" style="width:220px;">
-          <span style="display:flex; align-items:center; gap:0.6rem;"><img src="images/sponsors/odysseycloud.svg" alt="" style="height:34px; width:auto;"><span style="font-family:var(--font-head); font-weight:700; font-size:1.05rem; color:#0b1626;">Odyssey Cloud</span></span>
-        </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sponsorship enquiries -->
-    <div style="text-align: center; margin-top: 3.5rem;">
-      <p style="color: var(--text-muted); font-size: 0.975rem; margin-bottom: 1.25rem;">
-        Interested in sponsoring CloudCon Sydney? Reach out to us.
-      </p>
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
-        <a href="tel:+61455198736" class="btn-primary" style="font-size: 1rem; padding: 0.9rem 2rem;">
-          📞 +61 455 198 736
-        </a>
-        <a href="mailto:team@cloudcon.au?subject=CloudCon Sydney 2026 Sponsorship Enquiry" class="btn-outline" style="font-size: 1rem; padding: 0.9rem 2rem;">
-          ✉ team@cloudcon.au
-        </a>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============================================================
-     SECTION: Venue
-     ============================================================ -->
-<section id="venue" class="section section-alt reveal">
-  <div class="container">
-    <p class="section-tag">VENUE</p>
-    <h2 class="section-title">Getting There</h2>
-    <div class="accent-line"></div>
-
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:start;">
-
-      <!-- Left — Map -->
-      <div>
-        <div style="border-radius:14px; overflow:hidden; border:1px solid var(--border);">
-          <iframe width="100%" height="360"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=151.19149804115298%2C-33.87934996210561%2C151.2083423137665%2C-33.87093222232981&layer=mapnik"
-            style="border:none; display:block;"
-            title="ICC Sydney Location" loading="lazy"></iframe>
-        </div>
-        <p style="text-align:center; margin-top:0.75rem;">
-          <a href="https://www.openstreetmap.org/?#map=17/-33.875141/151.199920" target="_blank" rel="noopener noreferrer" style="color:var(--blue-light); font-size:0.875rem;">View larger map →</a>
-        </p>
-      </div>
-
-      <!-- Right — Details -->
-      <div>
-        <!-- Card 1: Venue -->
-        <div class="card" style="padding:1.25rem; margin-bottom:1rem;">
-          <p style="font-family:var(--font-head); font-weight:700; font-size:1.05rem; margin-bottom:0.5rem;">ICC Sydney</p>
-          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.3rem;">📍 14 Darling Dr, Sydney NSW 2000</p>
-          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.75rem;">🏛️ Cockle Bay Room</p>
-          <p style="color:var(--text-dim); font-size:0.85rem; margin:0;">Australia's first fully integrated convention, events, exhibition and entertainment precinct, located in the heart of Darling Harbour.</p>
-        </div>
-
-        <!-- Card 2: Getting There -->
-        <div class="card" style="padding:1.25rem; margin-bottom:1rem;">
-          <p style="font-family:var(--font-head); font-weight:700; font-size:1.05rem; margin-bottom:0.75rem; color:var(--blue-light);">Getting There</p>
-          <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.4rem;">
-            <li style="color:var(--text-muted); font-size:0.875rem;">🚋 Light rail (ICC Sydney stops)</li>
-            <li style="color:var(--text-muted); font-size:0.875rem;">🚆 Train: 10 min walk from Central &amp; Town Hall</li>
-            <li style="color:var(--text-muted); font-size:0.875rem;">⛴️ Ferry: Barangaroo or Pyrmont Bay Wharf</li>
-            <li style="color:var(--text-muted); font-size:0.875rem;">🚌 Bus: routes 389 and 501</li>
-          </ul>
-        </div>
-
-        <!-- Card 3: Accessibility -->
-        <div class="card" style="padding:1.25rem; margin-bottom:1rem;">
-          <p style="font-family:var(--font-head); font-weight:700; font-size:1.05rem; margin-bottom:0.75rem; color:var(--blue-light);">Accessibility</p>
-          <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.4rem;">
-            <li style="color:var(--text-dim); font-size:0.82rem;">✓ Step-free &amp; equitable access to all areas</li>
-            <li style="color:var(--text-dim); font-size:0.82rem;">✓ Wheelchair and ambulant accessible toilets</li>
-            <li style="color:var(--text-dim); font-size:0.82rem;">✓ Ramps and spacious passenger lifts</li>
-            <li style="color:var(--text-dim); font-size:0.82rem;">✓ Braille on room doors and directional signage</li>
-            <li style="color:var(--text-dim); font-size:0.82rem;">✓ Infra-red hearing augmentation systems</li>
-            <li style="color:var(--text-dim); font-size:0.82rem;">✓ Wheelchair hire available · Quiet Rooms · Changing Places</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     SECTION: CFP
-     ============================================================ -->
-<section id="cfp" class="section reveal" style="text-align:center;">
-  <div class="container">
-    <p class="section-tag">SPEAK AT CLOUDCON</p>
-    <h2 class="section-title">Call for Papers</h2>
-    <div class="accent-line" style="margin:0.75rem auto 2rem;"></div>
-    <p class="section-lead" style="margin:0 auto 2rem;">CloudCon is community-driven. We welcome practitioners of all experience levels, from deep technical deep-dives to strategic perspectives on cloud adoption. The 2026 call for papers is now closed. Thank you to everyone who submitted.</p>
-
-    <!-- Topic pills 2×2 grid -->
-    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:0.75rem; max-width:560px; margin:0 auto 2.5rem;">
-      <div style="display:flex; gap:0.625rem; align-items:center; background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:0.875rem 1rem; font-size:0.875rem; color:var(--text-muted);">
-        ⎈ Kubernetes &amp; Cloud Native
-      </div>
-      <div style="display:flex; gap:0.625rem; align-items:center; background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:0.875rem 1rem; font-size:0.875rem; color:var(--text-muted);">
-        🤖 AI &amp; ML Operations
-      </div>
-      <div style="display:flex; gap:0.625rem; align-items:center; background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:0.875rem 1rem; font-size:0.875rem; color:var(--text-muted);">
-        🏗️ Platform Engineering
-      </div>
-      <div style="display:flex; gap:0.625rem; align-items:center; background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:0.875rem 1rem; font-size:0.875rem; color:var(--text-muted);">
-        🔒 Cloud Security
-      </div>
-    </div>
-
-    <span class="btn-primary cfp-closed" aria-disabled="true" title="The 2026 call for papers is closed" style="font-size:1rem; padding:0.875rem 2.5rem;"><s>Submit Your Talk</s>&nbsp;Closed</span>
-  </div>
-</section>
-
-<!-- ============================================================
-     SECTION: FAQ
-     ============================================================ -->
-<section id="faq" class="section section-alt reveal">
-  <div class="container">
-    <p class="section-tag">FAQ</p>
-    <h2 class="section-title">Frequently Asked Questions</h2>
-    <div class="accent-line"></div>
-
-    <div style="max-width:760px; margin:0 auto;">
-
-      <!-- FAQ 0 -->
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(0)">
-          <span>How much do tickets cost?</span>
-          <span class="faq-icon" id="faq-icon-0">+</span>
-        </button>
-        <div class="faq-answer" id="faq-answer-0">
-          <div class="faq-answer-inner">Tickets are $174.90 AUD ($159 + GST). For group bookings, contact <a href="mailto:team@cloudcon.au" style="color:var(--blue-light)">team@cloudcon.au</a>.</div>
-        </div>
-      </div>
-
-      <!-- FAQ 1 -->
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(1)">
-          <span>When and where is CloudCon Sydney 2026?</span>
-          <span class="faq-icon" id="faq-icon-1">+</span>
-        </button>
-        <div class="faq-answer" id="faq-answer-1">
-          <div class="faq-answer-inner">CloudCon Sydney 2026 is held on 9–10 November 2026 at ICC Sydney, 14 Darling Dr, Sydney NSW 2000. Sessions take place in the Cockle Bay Room.</div>
-        </div>
-      </div>
-
-      <!-- FAQ 2 -->
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(2)">
-          <span>What topics will be covered?</span>
-          <span class="faq-icon" id="faq-icon-2">+</span>
-        </button>
-        <div class="faq-answer" id="faq-answer-2">
-          <div class="faq-answer-inner">CloudCon covers Kubernetes, AI &amp; ML, Platform Engineering, Security, and broader cloud-native topics. Day 1 includes two parallel morning workshops and an afternoon workshop; Day 2 features practitioner talks on a single track.</div>
-        </div>
-      </div>
-
-      <!-- FAQ 3 -->
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(3)">
-          <span>Is there a code of conduct?</span>
-          <span class="faq-icon" id="faq-icon-3">+</span>
-        </button>
-        <div class="faq-answer" id="faq-answer-3">
-          <div class="faq-answer-inner">Yes. CloudCon follows the CNCF Code of Conduct. All attendees, speakers, sponsors, and staff must adhere to it. Read it at <a href="https://www.cncf.io/cncf-code-of-conduct/" target="_blank" rel="noopener noreferrer" style="color:var(--blue-light)">cncf.io/cncf-code-of-conduct</a>.</div>
-        </div>
-      </div>
-
-      <!-- FAQ 4 -->
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(4)">
-          <span>How do I register?</span>
-          <span class="faq-icon" id="faq-icon-4">+</span>
-        </button>
-        <div class="faq-answer" id="faq-answer-4">
-          <div class="faq-answer-inner">Registration is open! <a href="javascript:void(0)" onclick="openRegister()" style="color:var(--blue-light)">Register here</a>, or scan the QR code at the top of this page.</div>
-        </div>
-      </div>
-
-      <!-- FAQ 5 -->
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(5)">
-          <span>How do I get to ICC Sydney?</span>
-          <span class="faq-icon" id="faq-icon-5">+</span>
-        </button>
-        <div class="faq-answer" id="faq-answer-5">
-          <div class="faq-answer-inner">ICC Sydney is accessible by light rail (ICC Sydney stops), train (10-min walk from Central and Town Hall stations), ferry (Barangaroo Wharf or Pyrmont Bay Wharf), or bus (routes 389 and 501).</div>
-        </div>
-      </div>
-
-      <!-- FAQ 6 -->
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(6)">
-          <span>Is the venue accessible?</span>
-          <span class="faq-icon" id="faq-icon-6">+</span>
-        </button>
-        <div class="faq-answer" id="faq-answer-6">
-          <div class="faq-answer-inner">Yes. ICC Sydney provides step-free access to all areas, wheelchair-accessible toilets, ramps and lifts, Braille signage, infra-red hearing augmentation, wheelchair hire, quiet rooms, and a Changing Places facility.</div>
-        </div>
-      </div>
-
-      <!-- FAQ 7 -->
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(7)">
-          <span>Who can I contact for more information?</span>
-          <span class="faq-icon" id="faq-icon-7">+</span>
-        </button>
-        <div class="faq-answer" id="faq-answer-7">
-          <div class="faq-answer-inner">Email the organising team at <a href="mailto:team@cloudcon.au" style="color:var(--blue-light)">team@cloudcon.au</a> or connect on <a href="https://www.linkedin.com/company/cloudnativesydney" target="_blank" rel="noopener noreferrer" style="color:var(--blue-light)">LinkedIn</a>.</div>
-        </div>
-      </div>
-
-      <p style="text-align:center; color:var(--text-dim); margin-top:1.5rem; font-size:0.875rem;">Still have questions? <a href="mailto:team@cloudcon.au" style="color:var(--blue-light);">Email us →</a></p>
-
-    </div>
-  </div>
-</section>
 
 <!-- ============================================================
      FOOTER
@@ -2095,13 +749,10 @@
       <div>
         <p style="font-family:var(--font-head); font-weight:700; font-size:0.95rem; margin-bottom:1rem;">Navigation</p>
         <nav>
-          <a href="#about"      style="color:var(--text-muted); font-size:0.875rem; display:block; margin-bottom:0.5rem; transition:color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color=''">About</a>
-          <a href="#speakers"   style="color:var(--text-muted); font-size:0.875rem; display:block; margin-bottom:0.5rem; transition:color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color=''">Speakers</a>
-          <a href="#schedule"   style="color:var(--text-muted); font-size:0.875rem; display:block; margin-bottom:0.5rem; transition:color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color=''">Schedule</a>
-          <a href="#sponsors"   style="color:var(--text-muted); font-size:0.875rem; display:block; margin-bottom:0.5rem; transition:color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color=''">Sponsors</a>
-          <a href="#venue"      style="color:var(--text-muted); font-size:0.875rem; display:block; margin-bottom:0.5rem; transition:color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color=''">Venue</a>
-          <a href="#cfp"        style="color:var(--text-muted); font-size:0.875rem; display:block; margin-bottom:0.5rem; transition:color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color=''">CFP</a>
-          <a href="#faq"        style="color:var(--text-muted); font-size:0.875rem; display:block; margin-bottom:0.5rem; transition:color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color=''">FAQ</a>
+          <a href="#prior-events" style="color:var(--text-muted); font-size:0.875rem; display:block; margin-bottom:0.5rem; transition:color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color=''">Prior years</a>
+          <a href="2026/"       style="color:var(--text-muted); font-size:0.875rem; display:block; margin-bottom:0.5rem; transition:color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color=''">2026 archive</a>
+          <a href="2025/"       style="color:var(--text-muted); font-size:0.875rem; display:block; margin-bottom:0.5rem; transition:color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color=''">2025 archive</a>
+          <a href="mailto:team@cloudcon.au" style="color:var(--text-muted); font-size:0.875rem; display:block; margin-bottom:0.5rem; transition:color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color=''">Contact</a>
         </nav>
       </div>
 
@@ -2110,7 +761,7 @@
         <p style="font-family:var(--font-head); font-weight:700; font-size:0.95rem; margin-bottom:1rem;">Contact</p>
         <a href="tel:+61455198736" style="color:var(--text-muted); font-size:0.875rem; display:block; margin-bottom:0.5rem; transition:color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color=''">+61 455 198 736</a>
         <a href="mailto:team@cloudcon.au" style="color:var(--text-muted); font-size:0.875rem; display:block; margin-bottom:1rem; word-break:break-all; transition:color 0.2s;" onmouseover="this.style.color='var(--blue-light)'" onmouseout="this.style.color=''">team@cloudcon.au</a>
-        <a href="javascript:void(0)" onclick="openRegister()" class="btn-primary" style="font-size:0.85rem; padding:0.5rem 1.1rem;">Register Now →</a>
+        <a href="mailto:team@cloudcon.au?subject=CloudCon%20Sydney%202027%20updates" class="btn-primary" style="font-size:0.85rem; padding:0.5rem 1.1rem;">Get 2027 updates &rarr;</a>
       </div>
 
     </div>
@@ -2118,7 +769,7 @@
     <!-- Bottom strip -->
     <div style="border-top:1px solid var(--border); padding-top:1.5rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
       <p style="color:var(--text-dim); font-size:0.8rem; margin:0;">© 2026 KCD Sydney Incorporated. All rights reserved.</p>
-      <a href="https://www.cncf.io/cncf-code-of-conduct/" target="_blank" rel="noopener noreferrer" style="color:var(--text-dim); font-size:0.8rem;">Code of Conduct</a>
+      <a href="https://github.com/cncf/foundation/blob/main/code-of-conduct.md" target="_blank" rel="noopener noreferrer" style="color:var(--text-dim); font-size:0.8rem;">Code of Conduct</a>
     </div>
   </div>
 </footer>
@@ -2142,32 +793,14 @@
      ============================================================ -->
 <script>
 /* ============================================================
-   CONFIGURATION — update these values for each event
+   CONFIGURATION
    ============================================================ */
-const CFP_SESSIONIZE_URL = "https://sessionize.com/cloudcon-syd-2026/";
-const EVENT_START_DATE   = new Date("2026-11-09T09:00:00+11:00");   // UPDATE for next event (AEDT)
-const REGISTER_URL       = "https://regonsite.eventsair.com/cloudcon-2026/registration/Site/Register";
-
-/* openCFP — opens CFP URL in new tab */
-function openCFP() {
-  window.open(CFP_SESSIONIZE_URL, '_blank', 'noopener,noreferrer');
-}
-
-/* openRegister — opens registration URL in new tab */
-function openRegister() {
-  window.open(REGISTER_URL, '_blank', 'noopener,noreferrer');
-}
+/* Nothing is on sale for 2027 yet, so every call to action is a plain
+   mailto: link to the organising team. Ticket sales, the CFP link and an
+   event countdown come back once the 2027 dates are announced. */
+const UPDATES_MAILTO = "mailto:team@cloudcon.au?subject=CloudCon%20Sydney%202027%20updates";
 
 
-/* toggleFaq — FAQ accordion */
-function toggleFaq(i) {
-  const answer = document.getElementById('faq-answer-' + i);
-  const icon   = document.getElementById('faq-icon-' + i);
-  const isOpen = answer.classList.contains('open');
-  answer.classList.toggle('open', !isOpen);
-  icon.classList.toggle('open', !isOpen);
-  icon.textContent = isOpen ? '+' : '×';
-}
 
 /* Hamburger menu */
 (function() {
@@ -2190,65 +823,6 @@ function toggleFaq(i) {
       if (iconClose) iconClose.style.display = 'none';
     });
   });
-})();
-
-/* Countdown timer */
-(function() {
-  function update() {
-    var diff = EVENT_START_DATE - new Date();
-    if (diff <= 0) {
-      var cd = document.getElementById('countdown');
-      var msg = document.getElementById('countdown-message');
-      if (cd)  cd.style.display  = 'none';
-      if (msg) { msg.style.display = 'block'; msg.textContent = 'CloudCon Sydney has taken place. See you next year!'; }
-      return;
-    }
-    var days  = Math.floor(diff / 86400000);
-    var hours = Math.floor((diff % 86400000) / 3600000);
-    var mins  = Math.floor((diff % 3600000)  / 60000);
-    var secs  = Math.floor((diff % 60000)    / 1000);
-    function pad(n) { return String(n).padStart(2, '0'); }
-    var d = document.getElementById('cd-days');
-    var h = document.getElementById('cd-hours');
-    var m = document.getElementById('cd-mins');
-    var s = document.getElementById('cd-secs');
-    if (d) d.textContent = pad(days);
-    if (h) h.textContent = pad(hours);
-    if (m) m.textContent = pad(mins);
-    if (s) s.textContent = pad(secs);
-  }
-  update();
-  setInterval(update, 1000);
-})();
-
-/* Stats count-up animation (triggered by IntersectionObserver) */
-(function() {
-  var animated = false;
-  function animate() {
-    if (animated) return;
-    animated = true;
-    document.querySelectorAll('.stat-num').forEach(function(el) {
-      var target   = parseInt(el.getAttribute('data-target'), 10);
-      var suffix   = el.getAttribute('data-suffix') || '';
-      var start    = performance.now();
-      var duration = 1600;
-      function step(now) {
-        var p = Math.min((now - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.floor(eased * target) + suffix;
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    });
-  }
-  var stats = document.getElementById('stats');
-  if (stats && window.IntersectionObserver) {
-    new IntersectionObserver(function(entries) {
-      if (entries[0].isIntersecting) animate();
-    }, { threshold: 0.3 }).observe(stats);
-  } else {
-    animate();
-  }
 })();
 
 /* Scroll reveal (.reveal → .visible) */

@@ -30,4 +30,4 @@ Liz is a developer advocate, labor and ethics organizer, and Site Reliability En
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

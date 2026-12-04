@@ -30,4 +30,4 @@ Saurabh Mishra is a Cloud Evangelist (GDE) with a deep passion for cloud archite
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

@@ -42,4 +42,4 @@ Wendy is a CNCF Ambassador and a proud advocator for Women in the Cloud Native c
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

@@ -1,4 +1,4 @@
-site_name: CloudCon 2026
+site_name: CloudCon Sydney 2027
 theme:
   name: material
   custom_dir: docs/overrides
@@ -19,18 +19,13 @@ theme:
 plugins: []
 site_url: https://cloudcon.au
 # Mirrors the homepage menu, so the drawer on speaker and talk pages offers
-# the same destinations as the banner and the homepage's own mobile menu.
+# the same destinations as the banner: the 2027 announcement, a single
+# "Prior years" entry (older events are reached from there) and the updates
+# mailto. The banner's archive strip carries the in-archive section links.
 nav:
-  - Home: "/"
-  - About: "/#about"
-  - Speakers: "/#speakers"
-  - Sessions: "/#sessions"
-  - Schedule: "/#schedule"
-  - Sponsors: "/#sponsors"
-  - Venue: "/#venue"
-  - CFP: "/#cfp"
-  - FAQ: "/#faq"
-  - Register Now: "https://regonsite.eventsair.com/cloudcon-2026/registration/Site/Register"
+  - 2027: "/"
+  - Prior years: "/#prior-events"
+  - Get 2027 updates: "mailto:team@cloudcon.au?subject=CloudCon%20Sydney%202027%20updates"
 
 extra:
   social:

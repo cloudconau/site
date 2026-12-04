@@ -36,4 +36,4 @@ Olga is a Senior Staff SRE at Ping Identity with deep roots in Kubernetes, GitOp
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

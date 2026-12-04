@@ -32,4 +32,4 @@ Woh Shon is a Solutions Architect at Nutanix APJ, focusing on Cloud-Native, AI/M
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

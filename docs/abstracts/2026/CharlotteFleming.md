@@ -41,4 +41,4 @@ Charlotte Fleming is a Researcher in Developer Relations at Octopus Deploy, wher
 
 ---
 
-[&larr; All speakers](../../speakers.md)
+[&larr; All speakers](../../2026/speakers.md)

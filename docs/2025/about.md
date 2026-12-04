@@ -4,7 +4,7 @@ hide:
   - navigation
 ---
 !!! note "Archived: CloudCon Sydney 2025"
-    This page is from CloudCon Sydney 2025 and is kept for reference only. For CloudCon Sydney 2026 (9-10 November, ICC Sydney), see the [homepage](/).
+    This page is from CloudCon Sydney 2025 and is kept for reference only. CloudCon Sydney 2027 is being planned now, with dates to be announced on the [homepage](/) — the [2026 archive](/2026/) is there too.
 
  
 # About  {#about}

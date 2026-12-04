@@ -45,4 +45,4 @@ Bring your own laptop. Each attendee gets a dedicated VM/Kubernetes cluster for 
 
 ---
 
-[&larr; All workshops](../../index.html#workshops)
+[&larr; All workshops](../../2026/speakers.md#workshops)
